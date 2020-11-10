@@ -3,7 +3,7 @@ The standard qtopology bolts can be found [here](https://qminer.github.io/qtopol
 
 
 ## Basic Bolt
-The [basic bolt](./basic_bolt.ts) is the template class from which all other bolts are extended.
+The [basic bolt][basic_bolt] is the template class from which all other bolts are extended.
 It contains the `get` and `set` methods - used for getting and setting attributes of the message.
 
 **GET.** The `get` method enables retrieving attributes from the message object. It accepts two
@@ -68,7 +68,7 @@ In addition, if the object doesn't already have an existing attribute object, th
 
 
 ## Document Type Bolt
-The [doc type](./doc_type_bolt.ts) bolt is able to extract the type of the document based URL address of the document.
+The [doc type][doc_type_bolt] bolt is able to extract the type of the document based URL address of the document.
 It requires the following parameters:
 
 | Parameter              | Description                                                                                        |
@@ -98,7 +98,7 @@ The schema for this bolt in the ontology is:
 
 
 ## OCR Bolt
-The [ocr](./ocr_bolt.ts) bolt uses [tesseract.js](https://github.com/naptha/tesseract.js) to identify the text in the PDF
+The [ocr][ocr_bolt] bolt uses [tesseract.js](https://github.com/naptha/tesseract.js) to identify the text in the PDF
 spans. (**NOTE:** requires [pdf-image](https://github.com/mooz/node-pdf-image) conditions for converting the PDF into images, which are then
 processed by [tesseract](https://github.com/tesseract-ocr/tesseract) to extract the content). It requires the following parameters:
 
@@ -139,7 +139,7 @@ The schema for this bolt in the ontology is:
 
 
 ## PDF Bolt
-The [pdf](./pdf_bolt.ts) bolt extracts the requested PDF metadata and content. In addition, it is able to convert a
+The [pdf][pdf_bolt] bolt extracts the requested PDF metadata and content. In addition, it is able to convert a
 microsoft office file into PDF before extracting the PDF metadata and content (**NOTE:** requires [libreoffice](https://www.libreoffice.org/)
 to use the conversion feature). It requires the following parameters:
 
@@ -178,7 +178,7 @@ The schema for this bolt in the ontology is:
 
 
 ## Text Bolt
-The [text](./text_bolt.ts) bolt is able to extract the document content in text format. The content is
+The [text][text_bolt] bolt is able to extract the document content in text format. The content is
 extracted through the document URL address using the [textract](https://www.npmjs.com/package/textract) library and requires
 the following parameters:
 
@@ -220,7 +220,7 @@ The schema for this bolt in the ontology is:
 
 
 ## Text TTP Bolt
-The [text ttp](./text_ttp_bolt.ts) bolt sends a request to [MLLP](https://ttp.mllp.upv.es/index.php), the media
+The [text ttp][text_ttp_bolt] bolt sends a request to [MLLP](https://ttp.mllp.upv.es/index.php), the media
 transcription and translation platform, and gets the translations of the provided text. The service is payable but also provide
 an [experimental account](https://ttp.mllp.upv.es/index.php?page=register). To send the request, the following parameters need to be provided:
 
@@ -285,7 +285,7 @@ The schema for this bolt in the ontology is:
 
 
 ## Video TTP Bolt
-The [video ttp](./video_ttp_bolt.ts) bolt sends a request to [MLLP](https://ttp.mllp.upv.es/index.php), the media
+The [video ttp][video_ttp_bolt] bolt sends a request to [MLLP](https://ttp.mllp.upv.es/index.php), the media
 transcription and translation platform, and gets the transcriptions and translations of the provided video. The service is
 payable but also provide an [experimental account](https://ttp.mllp.upv.es/index.php?page=register) To send the request,
 the following parameters need to be provided:
@@ -356,7 +356,7 @@ The schema for this bolt in the ontology is:
 
 
 ## Wikipedia Bolt
-The [wikipedia](./wikipedia_bolt.ts) bolt leverages the [Wikifier](http://wikifier.org/) service for annotating
+The [wikipedia][wikipedia_bolt] bolt leverages the [Wikifier](http://wikifier.org/) service for annotating
 the document text with Wikipedia concepts. It requires the following parameters:
 
 | Parameter              | Description                                                                                        |
@@ -395,7 +395,7 @@ The schema for this bolt in the ontology is:
 
 
 ## Kafka Bolt
-The [kafka](./kafka_bolt.ts) bolt sends the message to the given [Kafka](https://kafka.apache.org/) system, to a specific topic.
+The [kafka][kafka_bolt] bolt sends the message to the given [Kafka](https://kafka.apache.org/) system, to a specific topic.
 It requires the following parameters:
 
 | Parameter              | Description                                                                                        |
@@ -428,7 +428,7 @@ The schema for this bolt in the ontology is:
 
 
 ## Log PostgreSQL Bolt
-The [log postgresql](./log_postgresql_bolt.ts) bolt updated a table in PostgreSQL database with the given
+The [log postgresql][pg_logging_bolt] bolt updated a table in PostgreSQL database with the given
 messages and literal attributes. It requires the following parameters:
 
 | Parameter              | Description                                                                                        |
@@ -530,53 +530,18 @@ The schema for this bolt in the ontology is:
 }
 ```
 
-## Store PostgreSQL Template Bolt
-The [store postgresql template](./store_postgresql_template_bolt.ts) bolt serves as a template for creating bolts which
-stores the message attributes to different postgresql tables. **NOTE:** The bolt needs to be implemented to serve
-the users specifications.
-
-The minimum parameters that need to be present are:
-
-| Parameter              | Description                                                                                        |
-| ---------------------- | ---------------------------------------------------------------------------------------------------|
-| pg                     | The postgresql configurations used to connect to the database                                      |
-| pg.host                | The postgresql host                                                                                |
-| pg.port                | The postgresql port number                                                                         |
-| pg.user                | The user connecting to the postgresql database                                                     |
-| pg.password            | The password used to connect to the postgresql database                                            |
-| pg.database            | The postgresql database name                                                                       |
-| pg.max                 | (optional) The maximum number of connections with postgresql                                       |
-| pg.idleTimeoutMillis   | (optional) The timeout milliseconds must pass before the connection becomes idle                   |
-| pg.schema              | (optional) The schema name of the database tables to access the database                           |
-| pg.version             | (optional) The version of the database to which we want to connect                                 |
-| document_error_path    | (optional) The path to store the error message (default: `error`)                                  |
-
-
-The schema for this bolt in the ontology is:
-
-```json
-{
-    "name": "store-postgresql-template-component-name",
-    "type": "inproc",
-    "working_dir": "./components/bolts",
-    "cmd": "store_postgresql_template_bolt.ts",
-    "inputs": [{
-        "source": "source-spout-or-bolt-name",
-    }],
-    "init": {
-        "pg": {
-            "host": "pg-host",
-            "port": "pg-port",
-            "user": "pg-user",
-            "password": "pg-password",
-            "database": "pg-database",
-            "max": 10,
-            "idleTimeoutMillis": 10000,
-            "schema": null,
-            "version": null,
-        },
-        "document_error_path": "error"
-    }
-}
-```
-
+[basic_bolt]: https://github.com/X5GON/processing-pipeline-api/blob/master/src/components/bolts/basic_bolt.ts
+[doc_type_bolt]: https://github.com/X5GON/processing-pipeline-api/blob/master/src/components/bolts/doc_type_bolt.ts
+[kafka_bolt]: https://github.com/X5GON/processing-pipeline-api/blob/master/src/components/bolts/kafka_bolt.ts
+[lang_detect_bolt]: https://github.com/X5GON/processing-pipeline-api/blob/master/src/components/bolts/lang_detect_bolt.ts
+[msg_content_bolt]: https://github.com/X5GON/processing-pipeline-api/blob/master/src/components/bolts/msg_content_bolt.ts
+[msg_logging_bolt]: https://github.com/X5GON/processing-pipeline-api/blob/master/src/components/bolts/msg_logging_bolt.ts
+[msg_redirect_bolt]: https://github.com/X5GON/processing-pipeline-api/blob/master/src/components/bolts/msg_redirect_bolt.ts
+[ocr_bolt]: https://github.com/X5GON/processing-pipeline-api/blob/master/src/components/bolts/ocr_bolt.ts
+[pdf_bolt]: https://github.com/X5GON/processing-pipeline-api/blob/master/src/components/bolts/pdf_bolt.ts
+[pg_logging_bolt]: https://github.com/X5GON/processing-pipeline-api/blob/master/src/components/bolts/pg_logging_bolt.ts
+[text_bolt]: https://github.com/X5GON/processing-pipeline-api/blob/master/src/components/bolts/text_bolt.ts
+[text_ttp_bolt]: https://github.com/X5GON/processing-pipeline-api/blob/master/src/components/bolts/text_ttp_bolt.ts
+[validate_bolt]: https://github.com/X5GON/processing-pipeline-api/blob/master/src/components/bolts/validate_bolt.ts
+[video_ttp_bolt]: https://github.com/X5GON/processing-pipeline-api/blob/master/src/components/bolts/video_ttp_bolt.ts
+[wikipedia_bolt]: https://github.com/X5GON/processing-pipeline-api/blob/master/src/components/bolts/wikipedia_bolt.ts
