@@ -1,5 +1,3 @@
-# Welcome to the X5GON Processing Pipeline API Wiki!
-
 This wiki contains various information about how to setup the Processing Pipeline service, what are the different components used to create the pipeline and how to create new components if none of the provided fits your needs.
 
 The framework is enables to process documents and text by extracting the documents content,
