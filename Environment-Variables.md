@@ -1,7 +1,5 @@
 This page contains the instructions for setting the environmental variables.
 
-## Environmental Variables
-
 To avoid storing vulnerable data in the repository, we have adopted the
 `.env` approach to feed the vulnerable data to different components of the
 platform.
