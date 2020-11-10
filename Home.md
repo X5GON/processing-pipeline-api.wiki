@@ -17,7 +17,7 @@ for adding them to the tool.
 
 ## Prerequisites
 
-- Create `.env` file in the `env` folder. See instructions described in this [readme](./env/README.md).
+- Create `.env` file in the `env` folder. See instructions described in this [wiki page](./env).
 
 - node.js v10.23.0 and npm 6.14.8 or higher
 
