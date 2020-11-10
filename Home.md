@@ -11,9 +11,9 @@ for adding them to the tool.
 
 ## Table of Contents
 
-- Bolts
-- Spouts
-- Ontologies
+- [Bolts](./Bolts). The components that interact with the data.
+- [Spouts](./Spouts). The components that retrieve the data from a given source.
+- [Ontologies](./Ontologies). The configuration files that specify how the bolts and spouts interact.
 
 ## Prerequisites
 
@@ -52,8 +52,6 @@ npm run build
 This work is developed by [AILab](http://ailab.ijs.si/) at [Jozef Stefan Institute](https://www.ijs.si/).
 
 The work is supported by the [X5GON](https://www.x5gon.org/), a project that connects OER repositories and provides services to improve the educational process.
-
-
 
 
 
