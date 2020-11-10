@@ -268,7 +268,7 @@ The schema for this bolt in the ontology is:
                 "ca": {}
             },
             "formats": {
-                3: "plain"
+                "3": "plain"
             },
             "timeout_millis": 120000,
         },
@@ -336,9 +336,9 @@ The schema for this bolt in the ontology is:
                 "ca": { "sub": {} }
             },
             "formats": {
-                0: "dfxp",
-                3: "webvtt",
-                4: "plain"
+                "0": "dfxp",
+                "3": "webvtt",
+                "4": "plain"
             },
             "timeout_millis": 120000,
         },
