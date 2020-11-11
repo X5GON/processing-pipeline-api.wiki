@@ -12,8 +12,8 @@ for adding them to the tool.
 ## Table of Contents
 
 - [Bolts](./Component:-Bolts). The components that interact with the data.
-- [Spouts](./Component:-Spouts). The components that retrieve the data from a given source.
-- [Ontologies](./Component:-Ontologies). The configuration files that specify how the bolts and spouts interact.
+- [Spouts](./Component:-Spouts). The components that retrieve the data from an external source.
+- [Topologies](./Component:-Topologies). The configuration files that specify how the bolts and spouts interact.
 
 ## Prerequisites
 
