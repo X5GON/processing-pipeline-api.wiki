@@ -21,6 +21,8 @@ for adding them to the tool.
 
 - Setup the Docker images (see [Docker Wiki](./Docker)).
 
+- Create appropriate PostgreSQL tables (see [this script][create-postgres-database] in another repository for the X5GON database structure).
+
 - node.js v10.23.0 and npm 6.14.8 or higher
 
     To test that your node.js version is correct, run `node --version` and `npm --version`.
@@ -47,3 +49,5 @@ To build the project code run
 ```bash
 npm run build
 ```
+
+[create-postgres-database]: https://github.com/X5GON/platform-api/blob/master/recsys/load/create-postgres-database.js
