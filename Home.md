@@ -19,6 +19,8 @@ for adding them to the tool.
 
 - Create `.env` file in the `env` folder. See instructions described in this [wiki page](./.env).
 
+- Setup the Docker images (see [Docker Wiki](./Docker)).
+
 - node.js v10.23.0 and npm 6.14.8 or higher
 
     To test that your node.js version is correct, run `node --version` and `npm --version`.
@@ -45,10 +47,3 @@ To build the project code run
 ```bash
 npm run build
 ```
-
-
-# Acknowledgments
-
-This work is developed by [AILab](http://ailab.ijs.si/) at [Jozef Stefan Institute](https://www.ijs.si/).
-
-The work is supported by the [X5GON](https://www.x5gon.org/), a project that connects OER repositories and provides services to improve the educational process.
