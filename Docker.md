@@ -2,7 +2,7 @@ This page contains the description on how to setup the docker configuration for 
 
 ## Preliminaries
 - docker v18 or higher, docker-compose v1.23 or higher
-- the `docker-compose.yml` file in this folder (see bellow for file schema)
+- the `docker-compose.yml` file (see bellow for file schema)
 
 ## Running docker
 
